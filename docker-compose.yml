@@ -1,0 +1,26 @@
+
+services:
+  postgres_radit:
+    image: postgres:15
+    container_name: postgres_radit
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - "22086:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  pgadmin_radit:
+    image: dpage/pgadmin4
+    container_name: pgadmin_radit
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - "44086:80"
+    depends_on:
+      - postgres_radit
+
+volumes:
+  postgres_data:
